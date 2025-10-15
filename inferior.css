@@ -1,0 +1,145 @@
+/* ORILLA VERDE */
+.tierra {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 240px;
+  background: linear-gradient(#69b96b, #3f8e4f);
+  z-index: 1;
+}
+
+/* REPRESA (muro) */
+.represa {
+  position: absolute; left: 10%; right: 10%; bottom: 200px; height: 22px; z-index: 3;
+  background: linear-gradient(to top, #8b8f94, #c7c9cc);
+  border-top: 4px solid #e0e0e0; border-bottom: 3px solid #5a5a5a;
+  border-radius: 24px / 14px;
+  box-shadow: 0 0 18px rgba(255,255,255,0.3);
+}
+.represa::after{
+  content:""; position:absolute; left:0; right:0; top:-8px; height: 6px;
+  background: repeating-linear-gradient(90deg,#c7c9cc 0 20px,#b7b9bd 20px 28px);
+  border-radius: 24px / 14px;
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.5);
+}
+
+/* CARRETERA (extendida sobre la represa y un poco más) */
+.carretera {
+  position: absolute; left: 8%; right: 8%; bottom: 226px; height: 12px; z-index: 4;
+  background: #5b5b5b; border-top: 2px solid #6d6d6d; border-bottom: 2px solid #3d3d3d;
+  border-radius: 12px;
+}
+.carretera::after{
+  content:""; position:absolute; left:14px; right:14px; top:4px; height: 2px;
+  background: repeating-linear-gradient(90deg, #ffd54d 0 16px, transparent 16px 26px);
+  opacity: .95;
+}
+
+/* PARCELAS con formas irregulares */
+.parcelas {
+  position: absolute; left: 4%; right: 30%; bottom: 28px; height: 180px; z-index: 2;
+}
+
+/* Base de parcela: cada una con clip-path diferente (no rectángulos) */
+.parcela {
+  position: absolute; border-radius: 8px;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.07);
+  transition: transform .2s ease, filter .2s ease;
+}
+.parcela:hover { transform: translateY(-2px); filter: brightness(1.05) contrast(1.06); }
+
+/* Posiciones y formas (irregulares) */
+.p1 { left: 0%;   bottom: 0;   width: 36%; height: 60%;
+      clip-path: polygon(6% 6%, 94% 10%, 100% 65%, 78% 92%, 12% 86%, 0 44%); }
+.p2 { left: 28%;  bottom: 22%; width: 34%; height: 58%;
+      clip-path: polygon(8% 14%, 92% 8%, 100% 56%, 78% 92%, 10% 88%, 0 40%); }
+.p3 { left: 54%;  bottom: 8%;  width: 40%; height: 48%;
+      clip-path: polygon(16% 10%, 90% 6%, 100% 50%, 80% 88%, 20% 90%, 0 46%); }
+.p4 { left: 8%;   bottom: 64%; width: 38%; height: 40%;
+      clip-path: polygon(10% 12%, 84% 10%, 100% 48%, 86% 90%, 16% 88%, 0 44%); }
+.p5 { left: 46%;  bottom: 58%; width: 40%; height: 44%;
+      clip-path: polygon(12% 10%, 86% 8%, 100% 48%, 82% 90%, 18% 88%, 0 42%); }
+
+/* Texturas por cultivo */
+/* Alfalfa: líneas onduladas verdes (simuladas con conic y linear gradients) */
+.alfalfa {
+  background:
+    repeating-linear-gradient(180deg, rgba(46,125,50,.6) 0 6px, rgba(51,148,58,.6) 6px 12px),
+    radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.15), transparent 60%),
+    linear-gradient(#3f9d45, #2e7d32);
+}
+
+/* Haba: suelo verde y plantines puntuales */
+.haba {
+  background:
+    radial-gradient(circle at 20% 30%, #2e7d32 3px, transparent 4px),
+    radial-gradient(circle at 40% 70%, #2e7d32 3px, transparent 4px),
+    radial-gradient(circle at 60% 40%, #2e7d32 3px, transparent 4px),
+    radial-gradient(circle at 80% 75%, #2e7d32 3px, transparent 4px),
+    linear-gradient(#4caf50, #3c9144);
+}
+
+/* Maíz: surcos + mazorcas amarillas */
+.maiz {
+  background:
+    repeating-linear-gradient(90deg, #2e7d32 0 5px, #246a29 5px 10px),
+    linear-gradient(#3f8f40, #2d7b2e);
+}
+.maz {
+  position: absolute; width: 7px; height: 28px; bottom: 16px; background: #2e7d32; border-radius: 4px;
+  box-shadow: 0 -12px 0 2px #f2d45c; /* “mazorca” */
+}
+.m1 { left: 12%; } .m2 { left: 26%; } .m3 { left: 40%; }
+.m4 { left: 54%; } .m5 { left: 68%; } .m6 { left: 82%; }
+
+/* Tuna (nopal) */
+.tuna {
+  background: linear-gradient(#62aa5a, #4e8e48);
+}
+.nopal {
+  position: absolute; bottom: 10px; width: 26px; height: 36px;
+  background: #3e8a3a; border-radius: 16px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.12);
+}
+.n1 { left: 10%; }
+.n2 { left: 22%; bottom: 34px; transform: rotate(-10deg); }
+.n3 { left: 34%; }
+.n4 { left: 46%; bottom: 28px; transform: rotate(8deg); }
+.n5 { left: 58%; }
+
+/* Totoras (juncos) */
+.totoras {
+  position: absolute; left: 5%; bottom: 180px; width: 300px; height: 80px; z-index: 4;
+}
+.t {
+  position: absolute; bottom: 0; width: 4px; height: 60px; background: #2e7d32; border-radius: 3px;
+  transform-origin: bottom; animation: mecer 3.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.2));
+}
+.t1 { left: 10px; height: 65px; } .t2 { left: 28px; height: 55px; }
+.t3 { left: 50px; height: 70px; } .t4 { left: 78px; height: 60px; }
+.t5 { left: 110px; height: 66px; } .t6 { left: 145px; height: 58px; }
+@keyframes mecer { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+
+/* Rebaño: ovejas más pequeñas y varias */
+.rebaño { position: absolute; right: 6%; bottom: 32px; width: 220px; height: 120px; z-index: 5; }
+.oveja { position: absolute; width: 58px; height: 38px; }
+.s1 { left: 0;   bottom: 0;   transform: scale(1); }
+.s2 { left: 70px; bottom: 16px; transform: scale(.95); }
+.s3 { left: 140px; bottom: 6px; transform: scale(.9); }
+
+.cuerpo {
+  position: absolute; width: 58px; height: 34px; background: #fff; border-radius: 40px;
+  box-shadow: 6px 0 0 #f2f2f2, -6px 0 0 #f2f2f2, 0 -6px 0 #f2f2f2;
+}
+.cabeza {
+  position: absolute; width: 18px; height: 18px; background: #333; border-radius: 50%;
+  top: 6px; right: -16px;
+}
+.cabeza::before {
+  content: ""; position: absolute; width: 9px; height: 9px; background: #333; border-radius: 50%;
+  top: 2px; left: -4px;
+}
+.cabeza::after {
+  content: ""; position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%;
+  top: 7px; left: 5px;
+}
+.pata { position: absolute; width: 4px; height: 12px; background: #333; bottom: -2px; border-radius: 2px; }
+.p1 { left: 8px; } .p2 { left: 22px; } .p3 { left: 36px; } .p4 { left: 50px; }
+.oveja:hover { filter: brightness(1.05); transform: translateY(-1px) scale(1.02); }

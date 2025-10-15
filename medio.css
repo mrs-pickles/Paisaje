@@ -1,0 +1,80 @@
+/* MONTAÑA */
+.montana {
+  position: absolute; bottom: 360px; left: 0; width: 100%; height: 240px;
+  background: linear-gradient(to top, #a45f31, #b86b37, #c68c53);
+  clip-path: polygon(0 100%, 18% 55%, 25% 50%, 33% 65%, 42% 48%, 50% 70%, 62% 52%, 74% 62%, 86% 50%, 100% 100%);
+  box-shadow: 0 -8px 20px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+/* LAGO con reflejo iluminado */
+.lago {
+  position: absolute; bottom: 200px; left: 0; width: 100%; height: 200px; z-index: 2;
+  background: linear-gradient(#39a9ff 0%, #1e90ff 60%, #167bd9 100%);
+  border-top: 6px solid rgba(255,255,255,0.4);
+  box-shadow: inset 0 -10px 25px rgba(255,255,255,0.3);
+  animation: olas 3s ease-in-out infinite alternate, brilloBorde 6s ease-in-out infinite;
+}
+@keyframes olas { from { transform: translateY(0); } to { transform: translateY(8px); } }
+@keyframes brilloBorde {
+  0% { box-shadow: inset 0 -8px 18px rgba(255,255,255,0.2); }
+  50% { box-shadow: inset 0 -12px 28px rgba(255,255,255,0.5); }
+  100% { box-shadow: inset 0 -8px 18px rgba(255,255,255,0.2); }
+}
+.lago:hover { filter: brightness(1.08); }
+
+/* Brillo especular */
+.brillo {
+  position: absolute; bottom: 40px; left: 10%;
+  width: 80%; height: 12px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,255,255,.45), rgba(255,255,255,0));
+  filter: blur(2px);
+  animation: destello 5s ease-in-out infinite alternate;
+}
+@keyframes destello {
+  from { transform: translateX(0); opacity: .7; }
+  to   { transform: translateX(10%) scaleY(1.1); opacity: .9; }
+}
+
+/* BARCO (rediseñado) */
+.barco {
+  position: absolute; bottom: 86px; left: 16%;
+  width: 140px; height: 70px; animation: navegar 7s ease-in-out infinite alternate;
+  cursor: pointer;
+}
+@keyframes navegar { from { transform: translateX(0); } to { transform: translateX(24vw) translateY(4px); } }
+.barco:hover { transform: translateY(-2px) scale(1.02); }
+
+/* Casco curvo */
+.casco {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 28px;
+  background: linear-gradient(#6b3d1a, #5a3317);
+  border-radius: 0 0 90px 90px;
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,.18);
+}
+/* Mástro */
+.mastro {
+  position: absolute; bottom: 28px; left: 58px; width: 4px; height: 42px;
+  background: #4a2a12;
+}
+/* Vela blanca */
+.vela {
+  position: absolute; bottom: 28px; left: 62px;
+  width: 68px; height: 38px; background: #ffffff;
+  clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 100%);
+  box-shadow: 0 0 8px rgba(255,255,255,.4);
+}
+/* Bandera de Bolivia (rojo-amarillo-verde) */
+.bandera {
+  position: absolute; bottom: 70px; left: 58px; width: 20px; height: 12px;
+  background:
+    linear-gradient(#d32f2f 0 33%, #fdd835 33% 66%, #388e3c 66% 100%);
+  border: 1px solid rgba(0,0,0,.2);
+  transform-origin: left center;
+  animation: flamear 2s ease-in-out infinite;
+}
+@keyframes flamear {
+  0% { transform: rotate(0deg) skewX(0deg); }
+  50% { transform: rotate(3deg) skewX(6deg); }
+  100% { transform: rotate(0deg) skewX(0deg); }
+}

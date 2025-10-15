@@ -1,0 +1,46 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #eaf5ff;
+}
+
+/* CIELO animado */
+.cielo {
+  position: absolute; inset: 0;
+  background: linear-gradient(-45deg, #9ad0ff, #cfe9ff, #a8ddff, #e6f4ff);
+  background-size: 400% 400%;
+  animation: gradiente 15s ease infinite;
+  z-index: 0;
+}
+@keyframes gradiente {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* SOL */
+.sol {
+  width: 110px; height: 110px; background: #ffd54d; border-radius: 50%;
+  position: absolute; top: 60px; left: 100px; z-index: 3;
+  box-shadow: 0 0 40px 10px rgba(255,213,77,.4);
+  animation: moverSol 4s ease-in-out infinite alternate;
+}
+@keyframes moverSol { from { top: 60px; } to { top: 120px; } }
+.sol:hover { background: gold; transform: scale(1.12); }
+
+/* NUBES (más nubes y diferentes escalas) */
+.nube {
+  position: absolute; z-index: 2;
+  width: 160px; height: 50px; background: #fff; border-radius: 50%;
+  box-shadow: 30px 10px 0 10px #fff, 60px 0 0 10px #fff, 90px 8px 0 6px #fff;
+  animation: moverNube 22s linear infinite;
+}
+.n1 { top: 100px; left: -260px; }
+.n2 { top: 150px; left: -360px; animation-delay: 6s; transform: scale(1.1); }
+.n3 { top: 200px; left: -180px; animation-delay: 3s; transform: scale(.85); }
+.n4 { top: 90px; left: -480px;  animation-delay: 10s; transform: scale(1.3); }
+
+@keyframes moverNube { from { transform: translateX(0); } to { transform: translateX(170vw); } }
+.nube:hover { filter: brightness(0.95) contrast(1.05); }
